@@ -1,0 +1,147 @@
+(function ($) {
+    "use strict";
+
+/* ----------------------------
+    preloader
+    ------------------------------ */
+
+$(window).on('load', function(){        
+	$('#preloader').delay(300).fadeOut('slow',function(){
+	$(this).remove();
+	});
+});
+
+/* ----------------------------
+    jQuery sticky area
+    ------------------------------ */
+	
+$('.navigation').sticky({
+	topSpacing: 0,
+});
+	
+/* ----------------------------
+    counter up
+    ------------------------------ */
+
+$('.counter').counterUp({
+		delay: 10,
+		time: 2000
+	});
+
+/* ----------------------------
+    venobox
+    ------------------------------ */
+
+$('.venobox').venobox();
+
+/* ----------------------------
+    Top Scroll
+    ------------------------------ */
+
+var offset = 220;
+var duration = 500;
+jQuery(window).on('scroll', function() {
+	if (jQuery(this).scrollTop() > offset) {
+		jQuery('.scroll-top').fadeIn(duration);
+	} else {
+		jQuery('.scroll-top').fadeOut(duration);
+	}
+});
+jQuery('.scroll-top').on('click', function() {
+	event.preventDefault();
+	jQuery('html, body').animate({scrollTop: 0}, duration);
+	return false;
+})
+
+/* ----------------------------
+	@module       Copyright
+	@description  Evaluates the copyright year
+    ------------------------------ */
+	
+var currentYear = (new Date).getFullYear();
+	$(document).ready(function () {
+		$(".current-year").text((new Date).getFullYear());
+});
+
+/* ----------------------------
+    portfolio
+    ------------------------------ */
+
+var filterList = {
+	init: function () {
+	// MixItUp plugin
+	// http://mixitup.io
+	$('#portfoliolist').mixItUp({
+  		selectors: {
+    	target: '.portfolio',
+    	filter: '.filter'	
+    		},
+				load: {
+				filter: '.portfolio1, .portfolio2, .portfolio3, .portfolio4, .portfolio5'  
+			}     
+		});								
+	}
+};
+
+// Run the show!
+filterList.init();
+
+/* ----------------------------
+    testimonial
+    ------------------------------ */
+	
+$('.testimonial-carousel').owlCarousel({
+	loop: true,
+	margin: 10,
+	dots:true,
+	nav: false,
+	autoplay:true,
+	responsiveClass: true,
+	responsive: {
+	  0: {
+		items: 1
+	  },
+	  767: {
+		items: 1
+	  },
+	  768: {
+		items: 2
+	  },
+	  1000: {
+		items: 2,
+		loop: true,
+		margin: 20
+	  }
+	}
+})
+
+/* ----------------------------
+    partner
+    ------------------------------ */
+	
+$('.partner-carousel').owlCarousel({
+	loop: true,
+	margin: 10,
+	dots:false,
+	nav: false,
+	autoplay:true,
+	responsiveClass: true,
+	responsive: {
+	  0: {
+		items: 2
+	  },
+	  767: {
+		items: 3
+	  },
+	  768: {
+		items: 3
+	  },
+	  1000: {
+		items: 5,
+		loop: true
+	  }
+	}
+})
+
+
+})(jQuery);
