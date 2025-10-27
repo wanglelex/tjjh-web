@@ -6,11 +6,73 @@ class HeaderComponent {
     constructor() {
         this.navItems = [
             { text: '首页', href: 'index.html', id: 'home' },
-            { text: '关于我们', href: '#about-container', id: 'about' },
-            { text: '产品中心', href: 'product.html', id: 'products' },
-            { text: '技术研发', href: 'javascript:;', id: 'research' },
-            { text: '工程业绩', href: 'javascript:;', id: 'projects' },
-            { text: '新闻中心', href: 'javascript:;', id: 'news' }
+            { 
+                text: '关于我们', 
+                href: 'about.html', 
+                id: 'about',
+                dropdown: true,
+                dropdownId: 'dropdown02',
+                children: [
+                    { text: '企业简介', href: 'about-Introduction.html' },
+                    { text: '企业资质', href: 'about-qualifications.html' },
+                    { text: '企业专利', href: 'about-patents.html' },
+                    { text: '企业荣誉', href: 'about-honors.html' },
+                    { text: '社会责任', href: 'about-responsibility.html' }
+                ]
+            },
+            { 
+                text: '产品中心', 
+                href: 'product.html', 
+                id: 'products',
+                dropdown: true,
+                dropdownId: 'dropdown03',
+                children: [
+                    { text: 'T型球墨铸铁管密封圈', href: 'product-detail.html?type=t-type' },
+                    { text: 'K型球墨铸铁管密封圈', href: 'product-detail.html?type=k-type' },
+                    { text: 'SIA球墨铸铁管密封圈', href: 'product-detail.html?type=sia-type' },
+                    { text: 'A型球墨铸铁管密封圈', href: 'product-detail.html?type=a-type' },
+                    { text: 'T型防滑脱橡胶密封圈', href: 'product-detail.html?type=t-anti-slip' },
+                    { text: 'XT2球墨铸铁管密封圈', href: 'product-detail.html?type=xt2-type' },
+                    { text: '新兴锚型/T型防滑脱', href: 'product-detail.html?type=anchor-type' },
+                    { text: '法兰橡胶密封垫', href: 'product-detail.html?type=flange-seal' },
+                    { text: 'RRA橡胶密封圈', href: 'product-detail.html?type=rra-type' }
+                ]
+            },
+            { 
+                text: '技术研发', 
+                href: 'technology.html', 
+                id: 'research',
+                dropdown: true,
+                dropdownId: 'dropdown04',
+                children: [
+                    { text: '创新引擎', href: 'technology-innovation.html' },
+                    { text: '智造能力', href: 'technology-manufacturing.html' },
+                    { text: '检验检测', href: 'technology-inspection.html' }
+                ]
+            },
+            { 
+                text: '工程业绩', 
+                href: 'project.html', 
+                id: 'projects',
+                dropdown: true,
+                dropdownId: 'dropdown05',
+                children: [
+                    { text: '国内工程', href: 'project-factory.html' },
+                    { text: '国外工程', href: 'project-oversea.html' },
+                    { text: '销售网络', href: 'project-network.html' }
+                ]
+            },
+            { 
+                text: '新闻中心', 
+                href: 'news.html', 
+                id: 'news',
+                dropdown: true,
+                dropdownId: 'dropdown06',
+                children: [
+                    { text: '新闻中心', href: 'news.html' }
+                ]
+            },
+            { text: '联系我们', href: 'contact.html', id: 'contact' }
         ];
     }
 
@@ -21,21 +83,6 @@ class HeaderComponent {
     generateHeaderHTML() {
         return `
 <header> 
-  <!-- header upper -->
-  <div class="header-upper">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-6 col-md-8 col-sm-12 text-lg-start text-md-start text-sm-center">
-          <ul class="list-inline">
-            <li class="list-inline-item"> <span><i class="fas fa-map-marker-alt"></i>天津市武清区京滨工业园泰元道3号</span> </li>
-            <li class="list-inline-item"> <span><a href="#"><i class="far fa-envelope"></i>jh3531@yeah.net</a></span> </li>
-          </ul>
-        </div>
-        <div class="col-lg-6 col-md-4 col-sm-12 text-sm-center"> <a href="#" class="header-call-us float-lg-end float-md-end float-sm-none">全国统一服务电话 : <span>022-22198591</span></a> </div>
-      </div>
-    </div>
-  </div>
-  <!-- header upper end --> 
   <!-- navigation -->
   <div class="navigation">
     <div class="container">
@@ -64,7 +111,23 @@ class HeaderComponent {
             const isActive = this.isCurrentPage(item, currentPage);
             const activeClass = isActive ? 'active' : '';
             
-            return `<li class="nav-item ${activeClass}"> <a class="nav-link" href="${item.href}">${item.text}</a> </li>`;
+            // 如果有下拉菜单
+            if (item.dropdown && item.children) {
+                const dropdownClass = isActive ? 'active dropdown' : 'dropdown';
+                const dropdownItems = item.children.map(child => 
+                    `<a class="dropdown-item" href="${child.href}">${child.text}</a>`
+                ).join('\n              ');
+                
+                return `<li class="nav-item ${dropdownClass}"> 
+              <a class="nav-link dropdown-toggle" href="#" id="${item.dropdownId}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">${item.text}</a>
+              <div class="dropdown-menu" aria-labelledby="${item.dropdownId}">
+                ${dropdownItems}
+              </div>
+            </li>`;
+            } else {
+                // 普通导航项
+                return `<li class="nav-item ${activeClass}"> <a class="nav-link" href="${item.href}">${item.text}</a> </li>`;
+            }
         }).join('\n            ');
     }
 

@@ -29,6 +29,18 @@ $('.counter').counterUp({
 	});
 
 /* ----------------------------
+    WOW Animation
+    ------------------------------ */
+
+new WOW({
+    boxClass: 'wow',
+    animateClass: 'animated',
+    offset: 0,
+    mobile: true,
+    live: true
+}).init();
+
+/* ----------------------------
     venobox
     ------------------------------ */
 
@@ -143,5 +155,46 @@ $('.partner-carousel').owlCarousel({
 	}
 })
 
+
+/* ----------------------------
+    Banner轮播动画
+    ------------------------------ */
+
+$(document).ready(function() {
+    // 轮播切换时的动画效果
+    $('#myCarousel').on('slide.bs.carousel', function (e) {
+        // 隐藏当前活动项的文字
+        $(e.target).find('.carousel-item.active .slider-text-content').css({
+            'opacity': '0',
+            'animation': 'none'
+        });
+    });
+    
+    $('#myCarousel').on('slid.bs.carousel', function (e) {
+        // 显示新活动项的文字动画
+        var $activeItem = $(e.target).find('.carousel-item.active');
+        var $textContent = $activeItem.find('.slider-text-content');
+        
+        // 重置动画
+        $textContent.css({
+            'opacity': '0',
+            'animation': 'none'
+        });
+        
+        // 延迟执行动画
+        setTimeout(function() {
+            $textContent.css({
+                'animation': 'fadeInUp 1s ease-out forwards'
+            });
+        }, 100);
+    });
+    
+    // 页面加载时初始化第一个轮播项
+    setTimeout(function() {
+        $('.carousel-item.active .slider-text-content').css({
+            'animation': 'fadeInUp 1s ease-out forwards'
+        });
+    }, 500);
+});
 
 })(jQuery);
